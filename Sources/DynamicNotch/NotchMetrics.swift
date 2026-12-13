@@ -83,16 +83,16 @@ extension NSScreen {
     }
 
     /// The camera housing, in global screen coordinates (origin at the bottom left).
+    /// `auxiliaryTopLeftArea` and `auxiliaryTopRightArea` are optional on current SDKs.
     var hardwareNotchFrame: CGRect? {
         guard isBuiltIn else { return nil }
-        let left = auxiliaryTopLeftArea
-        let right = auxiliaryTopRightArea
+        guard let left = auxiliaryTopLeftArea, let right = auxiliaryTopRightArea else { return nil }
         if left.width <= 1 && right.width <= 1 { return nil }
-        let width = right.minX - left.maxX
-        guard width >= 40, width <= 800 else { return nil }
-        let band = max(safeAreaInsets.top, left.height, right.height)
+        let notchWidth = right.minX - left.maxX
+        guard notchWidth >= 40, notchWidth <= 800 else { return nil }
+        let band = max(safeAreaInsets.top, max(left.height, right.height))
         guard band >= 8, band <= 140 else { return nil }
-        let top = max(left.maxY, right.maxY, frame.maxY)
-        return CGRect(x: left.maxX, y: top - band, width: width, height: band)
+        let top = max(left.maxY, max(right.maxY, frame.maxY))
+        return CGRect(x: left.maxX, y: top - band, width: notchWidth, height: band)
     }
 }

@@ -101,7 +101,9 @@ final class NotchPanelController: NSObject {
         panel.isExcludedFromWindowsMenu = true
         panel.ignoresMouseEvents = false
         host.sizingOptions = []
-        host.safeAreaRegions = []
+        if #available(macOS 13.3, *) {
+            host.safeAreaRegions = []
+        }
         host.wantsLayer = true
         host.layer?.backgroundColor = NSColor.clear.cgColor
         panel.contentView = host
