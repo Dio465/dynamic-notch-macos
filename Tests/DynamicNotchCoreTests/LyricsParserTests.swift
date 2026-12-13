@@ -28,13 +28,14 @@ final class LyricsParserTests: XCTestCase {
         [00:03.50][00:08.00]Shared
         """
         let lines = LyricsParser.parseLRC(lrc)
-        XCTAssertEqual(lines.map(\.text), ["First line", "Second line", "Shared"])
+        XCTAssertEqual(lines.map(\.text), ["First line", "Second line", "Shared", "Shared"])
         XCTAssertEqual(lines[0].time, 1, accuracy: 0.001)
-        XCTAssertEqual(lines[2].time, 8, accuracy: 0.001)
+        XCTAssertEqual(lines[2].time, 3.5, accuracy: 0.001)
+        XCTAssertEqual(lines[3].time, 8, accuracy: 0.001)
         XCTAssertEqual(LyricsParser.currentLineIndex(in: lines, at: 0), -1)
         XCTAssertEqual(LyricsParser.currentLineIndex(in: lines, at: 1), 0)
-        XCTAssertEqual(LyricsParser.currentLineIndex(in: lines, at: 3.5), 1)
-        XCTAssertEqual(LyricsParser.currentLineIndex(in: lines, at: 9), 2)
+        XCTAssertEqual(LyricsParser.currentLineIndex(in: lines, at: 3.5), 2)
+        XCTAssertEqual(LyricsParser.currentLineIndex(in: lines, at: 9), 3)
         XCTAssertEqual(lines[0].words.count, 2)
     }
 
